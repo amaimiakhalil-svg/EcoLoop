@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycler Portal - EcoLoop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f0f4f7 0%, #e9ecee 100%);
+            min-height: 100vh;
+        }
+
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .magic-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 glass-sidebar h-screen sticky top-0 flex flex-col p-6">
+        <div class="flex items-center space-x-2 mb-10">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">E</div>
+            <span class="text-xl font-bold text-gray-800">EcoLoop</span>
+        </div>
+
+        <nav class="flex-1 space-y-2">
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl bg-blue-50 text-blue-700 font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Find Waste</span>
+            </a>
+            <a href="dashboard-client.html"
+                class="flex items-center space-x-3 p-3 rounded-xl text-gray-600 hover:bg-gray-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>My Requests</span>
+            </a>
+            <a href="dashboard-company.html"
+                class="flex items-center space-x-3 p-3 rounded-xl text-gray-600 hover:bg-gray-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+                <span>Provider View</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-gray-200">
+            <button onclick="location.href='index.html'"
+                class="flex items-center space-x-3 p-3 text-red-600 hover:bg-red-50 w-full rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Recycler Dashboard</h1>
+                <p class="text-gray-500">Source high-purity materials with AI precision.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="font-semibold">RecycleHub Inc.</p>
+                    <p class="text-xs text-blue-600 font-bold uppercase tracking-wider">Premium Buyer</p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 font-bold shadow-sm">
+                    RH
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <div class="magic-card p-8 mb-10 max-w-4xl">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">Search with AI Context</h2>
+            <p class="text-sm text-gray-400 mb-6 font-medium uppercase tracking-widest">Natural language material
+                sourcing</p>
+
+            <div class="flex gap-4">
+                <div class="flex-1 relative">
+                    <input type="text" id="search-needs"
+                        class="w-full bg-gray-50 rounded-2xl border-gray-100 border focus:ring-4 focus:ring-blue-100 p-4 pl-12 outline-none transition-all"
+                        placeholder="e.g. I need high-purity aluminum scrap for aerospace parts...">
+                    <span class="absolute left-4 top-4 text-gray-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </span>
+                </div>
+                <button id="find-matches-btn"
+                    class="bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200">
+                    Find Matches
+                </button>
+            </div>
+        </div>
+
+        <!-- Matches Grid -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between px-2">
+                <h2 class="text-xl font-bold text-gray-800">AI-Ranked Recommendations</h2>
+                <div id="resultCount" class="text-xs font-bold text-gray-400 uppercase tracking-widest hidden">0 Results
+                    found</div>
+            </div>
+
+            <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="col-span-full py-20 text-center">
+                    <div
+                        class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-gray-400">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <p class="text-gray-400 font-medium">Enter your requirements above to see AI-matched partners.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('find-matches-btn').addEventListener('click', async () => {
+            const container = document.getElementById('matches-container');
+            const resultCount = document.getElementById('resultCount');
+            const searchInput = document.getElementById('search-needs').value;
+
+            if (!searchInput) {
+                alert("Please enter what you are looking for.");
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="col-span-full py-20 text-center">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-600 mb-4"></div>
+                    <p class="text-gray-500 font-medium">AI is analyzing listing compatibility across the network...</p>
+                </div>
+            `;
+
+            try {
+                // Try 127.0.0.1 first, fallback to localhost
+                let response;
+                try {
+                    response = await fetch('http://127.0.0.1:8000/matches/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: searchInput })
+                    });
+                } catch (e1) {
+                    console.warn("127.0.0.1 failed, trying localhost...", e1);
+                    response = await fetch('http://localhost:8000/matches/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: searchInput })
+                    });
+                }
+
+                if (!response.ok) throw new Error("Backend server error: " + response.status);
+
+                const matches = await response.json();
+                resultCount.innerText = `${matches.length} Recommended Results`;
+                resultCount.classList.remove('hidden');
+
+                if (matches.length === 0) {
+                    container.innerHTML = '<div class="col-span-full py-20 text-center text-gray-500">No matches found for your criteria. Try broader search terms.</div>';
+                    return;
+                }
+
+                container.innerHTML = matches.map(match => {
+                    const l = match.listing || {};
+                    const isBest = match.match_score > 0.9;
+                    return `
+                    <div class="magic-card p-6 flex flex-col border-2 ${isBest ? 'border-blue-500 scale-[1.02] bg-blue-50/20' : 'border-white'} hover:border-blue-200 transition-all">
+                        ${isBest ? '<div class="mb-4"><span class="bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Best AI Match</span></div>' : ''}
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900">${l.title || 'Unknown Material'}</h3>
+                                <p class="text-xs text-blue-600 font-black uppercase tracking-widest">${l.material_type || 'Mixed'}</p>
+                            </div>
+                            <div class="bg-blue-100 text-blue-700 font-black text-xs px-3 py-1 rounded-full text-center min-w-[60px]">
+                                ${Math.round(match.match_score * 100)}%
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                <p class="text-[10px] text-gray-400 font-bold uppercase">Provider</p>
+                                <p class="text-sm font-bold text-gray-800">${l.company_name || 'Generic Co'}</p>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                <p class="text-[10px] text-gray-400 font-bold uppercase">Sustainability</p>
+                                <p class="text-sm font-bold text-green-600">♻️ ${l.circular_score || 5}/10</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/50 p-4 rounded-xl border border-gray-100 mb-6 flex-1">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase mb-2">AI Logic Brief</p>
+                            <p class="text-xs text-gray-600 leading-relaxed italic">"${match.reasoning}"</p>
+                        </div>
+
+                        ${l.recycling_steps ? `
+                        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100 mb-6">
+                            <p class="text-[10px] text-indigo-600 font-bold uppercase mb-2">Technical Process (${l.dominant_material || 'Base'})</p>
+                            <div class="text-[11px] text-indigo-900 space-y-1">
+                                ${l.recycling_steps.split('. ').map(step => `<p>• ${step}</p>`).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        <button onclick="location.href='negotiate.html?id=${l.id}'" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-100 flex items-center justify-center space-x-2">
+                            <span>Negotiate & Secure</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                `}).join('');
+
+            } catch (e) {
+                console.error("Dashboard Fetch Error:", e);
+                container.innerHTML = `
+                    <div class="col-span-full py-20 text-center">
+                        <div class="bg-red-50 border border-red-200 p-6 rounded-2xl max-w-md mx-auto">
+                            <p class="text-red-700 font-bold mb-2">Connectivity Error</p>
+                            <p class="text-sm text-red-600">Please ensure your FastAPI backend is running (<code>uvicorn backend.main:app --reload</code>) and accessible at port 8000.</p>
+                            <p class="text-[10px] text-red-400 mt-4 uppercase">Error Detail: ${e.message}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

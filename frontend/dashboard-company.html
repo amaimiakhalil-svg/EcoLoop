@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - EcoLoop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f0f7f4 0%, #e2ece9 100%);
+            min-height: 100vh;
+        }
+
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .magic-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 glass-sidebar h-screen sticky top-0 flex flex-col p-6">
+        <div class="flex items-center space-x-2 mb-10">
+            <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold">E</div>
+            <span class="text-xl font-bold text-gray-800">EcoLoop</span>
+        </div>
+
+        <nav class="flex-1 space-y-2">
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl bg-green-50 text-green-700 font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="marketplace.html"
+                class="flex items-center space-x-3 p-3 rounded-xl text-gray-600 hover:bg-gray-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>Marketplace</span>
+            </a>
+            <a href="dashboard-client.html"
+                class="flex items-center space-x-3 p-3 rounded-xl text-gray-600 hover:bg-gray-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Recycler View</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-gray-200">
+            <button onclick="location.href='index.html'"
+                class="flex items-center space-x-3 p-3 text-red-600 hover:bg-red-50 w-full rounded-xl transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Provider Portal</h1>
+                <p class="text-gray-500">List your materials and help close the loop.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="font-semibold" id="userNameDisplay">Company Manager</p>
+                    <p class="text-xs text-green-600 font-bold uppercase tracking-wider">Circular Leader</p>
+                </div>
+                <div
+                    class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 font-bold shadow-sm">
+                    CM
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- FORM COLUMN -->
+            <div class="lg:col-span-2">
+                <div class="magic-card p-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Create New Listing</h2>
+
+                    <form id="listingForm" class="space-y-6">
+
+                        <!-- Top Priority Manual Fields -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Company
+                                    Name</label>
+                                <input type="text" id="company_name" required
+                                    class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none"
+                                    placeholder="Enter company name">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Weight
+                                    (kg)</label>
+                                <input type="number" id="weight_kg" required
+                                    class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none"
+                                    placeholder="e.g. 500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Listing
+                                Title</label>
+                            <input type="text" id="title" required
+                                class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none"
+                                placeholder="e.g. Industrial Aluminum Scraps">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Material
+                                Description</label>
+                            <textarea id="description" rows="4" required
+                                class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none"
+                                placeholder="Detail the condition, purity, or source of the waste..."></textarea>
+                        </div>
+
+                        <!-- AI Action Row -->
+                        <div
+                            class="bg-gray-50 p-4 rounded-2xl flex items-center justify-between border border-gray-100">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-green-100 text-green-700 p-2 rounded-lg">✨</span>
+                                <p class="text-xs text-gray-500 font-medium leading-tight">Use AI to automatically
+                                    detect <br>Category & Recyclability</p>
+                            </div>
+                            <button type="button" id="analyzeBtn"
+                                class="px-6 py-2 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:bg-gray-100 transition flex items-center space-x-2">
+                                <span id="analyzeBtnText">AI Assist</span>
+                                <div id="analyzeSpinner"
+                                    class="hidden animate-spin rounded-full h-3 w-3 border-t-2 border-b-2 border-green-500">
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Secondary Auto-fill Fields -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Category</label>
+                                <select id="material_category" required
+                                    class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none">
+                                    <option value="">Select Category...</option>
+                                    <option value="Recyclable">Recyclable</option>
+                                    <option value="Hazardous">Hazardous</option>
+                                    <option value="Bulk">Bulk</option>
+                                    <option value="Compostable">Compostable</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-tight">Material
+                                    Type</label>
+                                <input type="text" id="material_type" required
+                                    class="w-full bg-gray-50 rounded-xl border-gray-200 border focus:ring-2 focus:ring-green-500 p-3 outline-none"
+                                    placeholder="e.g. Aluminum, Glass, Plastic">
+                            </div>
+                        </div>
+
+                        <!-- New AI Metric Insights (Hidden until Analyzed) -->
+                        <div id="aiInsights" class="hidden space-y-6 pt-6 border-t border-gray-100 animate-fade-in">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-black text-blue-600 uppercase tracking-widest">Advanced AI
+                                    Analysis</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[10px] font-bold text-gray-400">Circular Score:</span>
+                                    <span id="ins-score" class="text-sm font-black text-green-600">8/10</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                    <p class="text-[10px] text-gray-500 font-bold uppercase">Magnetic</p>
+                                    <p id="ins-magnetic" class="text-sm font-bold text-gray-900">-</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
+                                    <p class="text-[10px] text-blue-500 font-bold uppercase">CO2 Offset</p>
+                                    <p id="ins-co2" class="text-sm font-bold text-blue-900">-</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded-xl border border-orange-100">
+                                    <p class="text-[10px] text-orange-500 font-bold uppercase">Hazard</p>
+                                    <p id="ins-hazard" class="text-sm font-bold text-orange-900">-</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-xl border border-purple-100">
+                                    <p class="text-[10px] text-purple-500 font-bold uppercase">Price Est.</p>
+                                    <p id="ins-price" class="text-sm font-bold text-purple-900">-</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-xl border border-green-100">
+                                    <p class="text-[10px] text-green-500 font-bold uppercase">Market Demand</p>
+                                    <p id="ins-demand" class="text-sm font-bold text-green-900">-</p>
+                                </div>
+                                <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-100">
+                                    <p class="text-[10px] text-indigo-500 font-bold uppercase">Savings</p>
+                                    <p id="ins-saving" class="text-sm font-bold text-indigo-900">-</p>
+                                </div>
+                                <div class="bg-red-50 p-3 rounded-xl border border-red-100">
+                                    <p class="text-[10px] text-red-500 font-bold uppercase">Dominant Material</p>
+                                    <p id="ins-dominant" class="text-sm font-bold text-red-900">-</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-100">
+                                <p class="text-[10px] text-yellow-600 font-bold uppercase mb-1">Upcycling Potential</p>
+                                <p id="ins-upcycling" class="text-sm text-yellow-900 font-medium italic leading-tight">
+                                    AI suggests: Processing into industrial insulation...</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="submit"
+                                class="w-full btn-gradient text-white py-4 rounded-2xl font-bold text-lg shadow-lg">
+                                Publish Listing
+                            </button>
+                            <p class="text-center text-[10px] text-gray-400 mt-4 font-medium uppercase tracking-widest">
+                                Everything must be filled to post</p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- ACTIVITY FEED -->
+            <div class="lg:col-span-1">
+                <div class="magic-card p-6 h-full flex flex-col">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center justify-between">
+                        Listings Feed
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    </h2>
+                    <div id="listings-container"
+                        class="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar max-h-[100vh]">
+                        <!-- Content via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const listings = await fetchListings();
+            renderListings(listings, 'listings-container');
+
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const analyzeBtnText = document.getElementById('analyzeBtnText');
+            const analyzeSpinner = document.getElementById('analyzeSpinner');
+
+            // AI ASSIST 
+            analyzeBtn.addEventListener('click', async () => {
+                const desc = document.getElementById('description').value;
+                if (!desc) {
+                    alert("Please fill the description so AI can analyze the material context.");
+                    return;
+                }
+
+                analyzeBtnText.innerText = "Analyzing...";
+                analyzeSpinner.classList.remove('hidden');
+                analyzeBtn.disabled = true;
+
+                try {
+                    const result = await analyzeWaste(desc);
+                    if (result) {
+                        document.getElementById('material_category').value = result.category || "Recyclable";
+                        document.getElementById('material_type').value = result.material || "";
+
+                        // New Insights
+                        document.getElementById('aiInsights').classList.remove('hidden');
+                        document.getElementById('ins-magnetic').innerText = result.is_magnetic ? "✔️ Yes" : "❌ No";
+                        document.getElementById('ins-co2').innerText = `${result.co2_offset} kg`;
+                        document.getElementById('ins-hazard').innerText = result.hazard_level || "None";
+                        document.getElementById('ins-saving').innerText = result.disposal_cost_savings || "0%";
+                        document.getElementById('ins-score').innerText = `${result.circular_score}/10`;
+                        document.getElementById('ins-demand').innerText = result.market_demand || "Medium";
+                        document.getElementById('ins-price').innerText = `$${result.estimated_value_per_kg}/kg`;
+                        document.getElementById('ins-upcycling').innerText = result.upcycling_suggestion;
+                        document.getElementById('ins-dominant').innerText = result.dominant_material || "-";
+
+                        // Store these for submission
+                        window.currentAIResult = result;
+
+                        alert("AI assisted! New insights uncovered.");
+                    }
+                } catch (e) {
+                    alert("Analysis failed. Please check your connection.");
+                } finally {
+                    analyzeBtnText.innerText = "AI Assist";
+                    analyzeSpinner.classList.add('hidden');
+                    analyzeBtn.disabled = false;
+                }
+            });
+
+            // FINAL SUBMIT
+            document.getElementById('listingForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const ai = window.currentAIResult || {};
+                const listingData = {
+                    company_name: document.getElementById('company_name').value,
+                    title: document.getElementById('title').value,
+                    material_type: document.getElementById('material_type').value,
+                    material_category: document.getElementById('material_category').value,
+                    is_recyclable: document.getElementById('material_category').value === "Recyclable",
+                    weight_kg: parseFloat(document.getElementById('weight_kg').value),
+                    recycling_complexity: ai.recycling_complexity || "Medium",
+                    is_magnetic: ai.is_magnetic || false,
+                    co2_offset: ai.co2_offset || 0.0,
+                    hazard_level: ai.hazard_level || "Low",
+                    disposal_cost_savings: ai.disposal_cost_savings || "0%",
+                    circular_score: ai.circular_score || 5,
+                    upcycling_suggestion: ai.upcycling_suggestion || "",
+                    market_demand: ai.market_demand || "Medium",
+                    dominant_material: ai.dominant_material || "",
+                    recycling_steps: ai.recycling_steps || "",
+                    description: document.getElementById('description').value
+                };
+
+                await createListing(listingData);
+                alert('Listing published with AI insights! 🚀');
+                location.reload();
+            });
+        });
+    </script>
+</body>
+
+</html>
